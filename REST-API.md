@@ -9,7 +9,7 @@ Assets (for the moment we consider only stocks) are uniquely identified by the f
 
 Also it is convenient to show to the user ticker symbol like NOVO A or NOK1V
 
-Request GET /assets returns a JSON of the following form: 
+Request `GET /assets` returns a JSON of the following form: 
 
     {
       "MIC1": {
@@ -38,5 +38,33 @@ In the Web interface it would be reasonable to have four list boxes:
 3. When a market and a currency for it are chosen, the user may choose an asset where a strategy is to backtested. It is better to render there ticker symbols like `Ticker_0`.
 4. When an asset is completely defined, the forth list contains dates with available historical data
 
+## Strategies
 
+Strategies represent trading algorithms and the goal of the simulator is to allow to backtest them on historical data for some assets. 
+
+Every strategy has a unique name, a collection of parameters, an optional description and an optional source code. For the moment parameters may be either of interger type, of floating point type or of boolean type.
+
+Request `GET /strategies` returns a JSON of the following form: 
+
+    {
+      "strategy_12": {
+        "parameters": {
+          "orderSize": {
+            "type": "i",
+            "value": 1000
+          },
+          "maxPositionSize": {
+            "type": "i",
+            "value": 10000
+          }
+        }
+      },
+    ....
+
+where keys are strategy names (like `strategy_12`) and values are meta information about strategies. For the moment there is only information about strategy parameters but later it will contain a description string and strategy source code. 
+
+Strategy parameters is a dictionary where keys are parameter names (like `orderSize`) and values are meta information describing parameters: parameter type (`i` for integers, `f` for floating point values and `b` for booleans) and initial parameter value.
+
+In the Web interface there should be a list of available strategies. When a user chooses a strategy a list of parameters for this strategy is rendered as boxes where the user may edit values for these parameters.
+ 
 
